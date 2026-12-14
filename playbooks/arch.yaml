@@ -74,6 +74,7 @@
           - kubectl
           - kubectx
           - man
+          - man-pages
           - noto-fonts-cjk
           - pass
           - sops

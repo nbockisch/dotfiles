@@ -1,4 +1,6 @@
 local internal = "eDP-1"
+-- Placeholder output Hyprland adds when no real monitor is left
+local fallback = "FALLBACK"
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
@@ -85,7 +87,7 @@ local function sync(removed)
     local external = false
 
     for _, m in ipairs(hl.get_monitors()) do
-        if m.name ~= internal and m.name ~= removed then
+        if m.name ~= internal and m.name ~= fallback and m.name ~= removed then
             external = true
         end
     end
@@ -110,6 +112,6 @@ hl.on("monitor.added", function()
 end)
 
 hl.on("monitor.removed", function(m)
-    sync(type(m) == "table" and m.name or m)
+    sync(m and m.name)
     restartBar()
 end)

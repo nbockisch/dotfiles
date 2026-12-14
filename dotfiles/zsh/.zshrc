@@ -63,3 +63,20 @@ function y() {
     [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
     command rm -f -- "$tmp"
 }
+
+####################
+# LAUNCH FUNCTIONS #
+####################
+echo 'source <(switcher init zsh)' >> ~/.zshrc
+
+# optionally use alias `s` instead of `switch`
+echo 'alias s=switch' >> ~/.zshrc
+
+# optionally use command completion
+echo 'source <(switch completion zsh)' >> ~/.zshrc
+source <(switcher init zsh)
+alias s=switch
+source <(switch completion zsh)
+source <(switcher init zsh)
+alias s=switch
+source <(switch completion zsh)
